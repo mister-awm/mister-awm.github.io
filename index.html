@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="I'm Abenezer, a website developer. I build websites, booking systems and custom software that capture requests 24/7, alert the owner instantly, and stay managed monthly.">
+<link rel="icon" href="data:,">
+<title>Abenezer — Website Developer | Websites, Booking Systems &amp; Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ design tokens ============ */
+  :root{
+    --bg:#f7f8f4; --bg-2:#eef0e7; --surface:#ffffff; --surface-2:#f0f2e9;
+    --ink:#141810; --muted:#4e5748; --line:#d3d8c8; --line-strong:#b9c1ab;
+    --accent:#3e6504;            /* text-safe green on light */
+    --accent-fill:#b9e62e;       /* lime fill, always paired with --accent-ink */
+    --accent-ink:#17230a;
+    --dark:#10140c; --dark-2:#171d11; --dark-ink:#f2f5e9; --dark-muted:#b3bda4; --dark-line:#2e3624;
+    --warn:#9a5b00; --info:#1d4ed8;
+    --r-s:12px; --r-m:18px; --r-l:26px; --r-pill:999px;
+    --shadow:0 24px 50px -34px rgba(16,20,12,.45);
+    --max:1180px;
+    --space-section:clamp(4rem,9vw,7rem);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0f09; --bg-2:#10140c; --surface:#151a10; --surface-2:#1b2114;
+      --ink:#f0f4e4; --muted:#b0baa0; --line:#2c3421; --line-strong:#43502f;
+      --accent:#c3ef4d;
+      --dark:#070906; --dark-2:#0e120a; --dark-line:#242c1a;
+      --warn:#f0b35c; --info:#93b4ff;
+      --shadow:0 24px 50px -34px rgba(0,0,0,.8);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;
+    text-wrap:pretty;overflow-wrap:break-word;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent-fill);color:var(--accent-ink)}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:2.75rem}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .dark-zone :focus-visible,.contact :focus-visible,.process :focus-visible{outline-color:var(--accent-fill)}
+  .skip{
+    position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--ink);color:var(--bg);
+    padding:.75rem 1.25rem;border-radius:0 0 var(--r-s) var(--r-s);font-weight:700;text-decoration:none;transition:top .15s;
+  }
+  .skip:focus{top:0}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.25rem,4vw,2rem)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .num{font-variant-numeric:tabular-nums}
+  .tag{
+    display:inline-flex;align-items:center;gap:.5rem;font-family:"IBM Plex Mono",monospace;
+    font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  }
+  .tag::before{content:"";width:.5rem;height:.5rem;background:var(--accent-fill);border:1px solid var(--accent);flex:none}
+  h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+  h2{font-size:clamp(2rem,5vw,3.375rem);font-weight:850}
+  .lede{color:var(--muted);font-size:clamp(1.0625rem,2.2vw,1.25rem);max-width:42rem;margin:0}
+  section{padding:var(--space-section) 0}
+  .sec-head{display:grid;gap:1rem;margin-bottom:clamp(2rem,5vw,3.25rem)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.625rem;
+    padding:.875rem 1.5rem;border-radius:var(--r-pill);border:1.5px solid var(--ink);
+    font-weight:700;font-size:1rem;text-decoration:none;min-height:3.25rem;
+    transition:background .15s,color .15s,border-color .15s,transform .1s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-solid{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+  .btn-solid:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .dark-zone .btn-solid:hover,.summary-card .btn-solid:hover,.contact .btn-solid:hover{background:#fff;border-color:#fff;color:var(--accent-ink)}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--surface-2)}
+  .btn .arr{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .icon{width:1.25rem;height:1.25rem;flex:none}
+
+  /* ============ nav ============ */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--bg) 90%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:1.25rem;min-height:4.25rem}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:850;font-size:1.1875rem;letter-spacing:-.02em;margin-right:auto;min-height:2.75rem}
+  .brand .mark{
+    width:2.25rem;height:2.25rem;flex:none;display:grid;place-items:center;border-radius:.625rem;
+    background:var(--ink);color:var(--accent-fill);font-family:"IBM Plex Mono",monospace;font-size:.9375rem;font-weight:600;
+  }
+  .brand small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.625rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .nav-links{display:flex;gap:.25rem}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.9375rem;padding:.625rem .875rem;border-radius:var(--r-pill);min-height:2.75rem;display:inline-flex;align-items:center}
+  .nav-links a:hover{background:var(--surface-2)}
+  .nav-cta{padding:.7rem 1.25rem;min-height:2.875rem;font-size:.9375rem}
+  .menu-btn{display:none;background:none;border:1.5px solid var(--line-strong);border-radius:.75rem;width:2.875rem;height:2.875rem;color:var(--ink);place-items:center}
+  @media (max-width:47.5rem){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:.625rem 1.25rem 1.125rem}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.875rem .375rem;font-size:1.0625rem;border-bottom:1px solid var(--line);border-radius:0}
+    .menu-btn{display:grid}
+    .nav-cta{display:none}
+  }
+
+  /* ============ hero ============ */
+  .hero{padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,7vw,5rem);position:relative;overflow:hidden}
+  .hero-grid-bg{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:4.5rem 4.5rem;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 80%);mask-image:linear-gradient(180deg,#000 0%,transparent 80%);
+  }
+  .hero .wrap{position:relative}
+  .hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+  @media (max-width:64rem){.hero-layout{grid-template-columns:minmax(0,1fr)}}
+  .hero h1{font-size:clamp(2.625rem,6.4vw,4.75rem);font-weight:900;max-width:13ch;margin-top:1.375rem;line-height:1.22}
+  .hero h1 .hl{background:var(--accent-fill);color:var(--accent-ink);padding:.01em .14em .07em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero-sub{margin:1.5rem 0 0;font-size:clamp(1.125rem,2.4vw,1.375rem);color:var(--muted);max-width:36rem;line-height:1.5}
+  .hero-sub strong{color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+  .hero-proof{display:grid;gap:.625rem;margin:2rem 0 0;padding:0;list-style:none}
+  .hero-proof li{display:flex;align-items:center;gap:.625rem;font-weight:600;font-size:.9375rem}
+  .hero-proof .tick{width:1.375rem;height:1.375rem;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--accent-fill);color:var(--accent-ink)}
+  .hero-proof .tick svg{width:.8125rem;height:.8125rem}
+  @media (min-width:40rem) and (max-width:64rem){.hero-proof{grid-template-columns:1fr 1fr}}
+
+  /* live concept card in hero */
+  .browser{
+    background:var(--dark);color:var(--dark-ink);border-radius:var(--r-l);
+    border:1px solid var(--dark-line);overflow:hidden;box-shadow:var(--shadow);
+  }
+  .browser-bar{display:flex;align-items:center;gap:.875rem;padding:.875rem 1.125rem;border-bottom:1px solid var(--dark-line)}
+  .dots{display:flex;gap:.4375rem;flex:none}
+  .dots i{width:.6875rem;height:.6875rem;border-radius:50%;background:var(--dark-line);display:block}
+  .dots i:first-child{background:var(--accent-fill)}
+  .url{
+    font-family:"IBM Plex Mono",monospace;font-size:.8125rem;color:var(--dark-muted);
+    background:rgba(255,255,255,.05);border:1px solid var(--dark-line);border-radius:var(--r-pill);
+    padding:.375rem 1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .concept-pill{
+    margin-left:auto;flex:none;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-fill);
+    padding:.375rem .75rem;border-radius:var(--r-pill);
+  }
+  .bb-copy{padding:clamp(1.5rem,3.5vw,2.25rem) clamp(1.5rem,3.5vw,2.25rem) 0}
+  .bb-copy .mono{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-fill)}
+  .bb-copy h3{font-size:clamp(1.625rem,3.4vw,2.25rem);font-weight:850;margin:.75rem 0 .625rem;color:var(--dark-ink)}
+  .bb-copy p{color:var(--dark-muted);margin:0;max-width:42ch;font-size:.96875rem}
+  .bb-widget{padding:clamp(1.375rem,3vw,1.875rem) clamp(1.5rem,3.5vw,2.25rem) clamp(1.5rem,3.5vw,2.25rem)}
+  .bb-widget h4{margin:0 0 .25rem;font-size:1.0625rem}
+  .bb-widget .wsub{color:var(--dark-muted);font-size:.875rem;margin:0 0 1.125rem}
+  .w-label{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dark-muted);margin:1.125rem 0 .625rem}
+  .w-label:first-of-type{margin-top:0}
+  .slot-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  .slot{
+    border:1.5px solid var(--dark-line);background:transparent;color:var(--dark-ink);
+    border-radius:var(--r-pill);padding:.5625rem 1rem;font-weight:600;font-size:.875rem;min-height:2.75rem;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .slot:hover{border-color:var(--dark-muted)}
+  .slot[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+  .alert-card{
+    margin-top:1.25rem;border:1px solid var(--dark-line);border-radius:.875rem;padding:1rem;
+    display:flex;gap:.8125rem;align-items:flex-start;background:rgba(185,230,46,.07);min-height:5.25rem;
+  }
+  .alert-card .bell,.owner-alert .bell{
+    width:2.25rem;height:2.25rem;flex:none;border-radius:.625rem;background:var(--accent-fill);
+    color:var(--accent-ink);display:grid;place-items:center;
+  }
+  .alert-card b{font-size:.9375rem;display:block}
+  .alert-card span{font-size:.84375rem;color:var(--dark-muted)}
+  .hero-note{margin:.875rem .25rem 0;font-size:.875rem;color:var(--muted)}
+
+  /* proof strip */
+  .strip{background:var(--dark);color:var(--dark-ink)}
+  .strip-in{display:flex;flex-wrap:wrap;gap:.75rem 2.25rem;padding:1.125rem 0;justify-content:space-between}
+  .strip span{font-family:"IBM Plex Mono",monospace;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dark-muted);white-space:nowrap}
+  .strip b{color:var(--accent-fill);font-weight:600}
+
+  /* ============ problem / outcomes ============ */
+  .outcome-list{border-top:1px solid var(--line)}
+  .outcome{display:grid;grid-template-columns:5.5rem minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:baseline;padding:1.875rem .25rem;border-bottom:1px solid var(--line)}
+  .outcome .n{font-family:"IBM Plex Mono",monospace;font-size:.9375rem;color:var(--accent);font-weight:600}
+  .outcome h3{font-size:clamp(1.375rem,3vw,1.875rem);font-weight:800}
+  .outcome p{margin:0;color:var(--muted)}
+  @media (max-width:47.5rem){.outcome{grid-template-columns:3.25rem minmax(0,1fr);gap:1rem}.outcome p{grid-column:2}}
+
+  .compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.125rem;margin-top:clamp(2rem,5vw,3rem)}
+  @media (max-width:51.25rem){.compare{grid-template-columns:minmax(0,1fr)}}
+  .compare-card{border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(1.5rem,3.5vw,2.25rem);background:var(--surface)}
+  .compare-card.win{background:var(--dark);color:var(--dark-ink);border-color:var(--dark-line)}
+  .compare-card h3{font-size:1.25rem;font-weight:820;margin-bottom:1.125rem}
+  .compare-card .mono{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.625rem}
+  .compare-card.win .mono{color:var(--accent-fill)}
+  .compare-card ul{margin:0;padding:0;list-style:none;display:grid;gap:.75rem}
+  .compare-card li{display:flex;gap:.75rem;font-size:.96875rem;align-items:flex-start;color:var(--muted)}
+  .compare-card.win li{color:var(--dark-muted)}
+  .compare-card li svg{width:1.125rem;height:1.125rem;flex:none;margin-top:.1875rem}
+  .compare-card li .x{color:var(--warn)}
+  .compare-card.win li .ok{color:var(--accent-fill)}
+
+  /* ============ demos ============ */
+  .demos{background:var(--bg-2);border-block:1px solid var(--line)}
+  .demo-tabs{display:flex;flex-wrap:wrap;gap:.625rem;margin-bottom:1.375rem}
+  .demo-tab{
+    border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);
+    padding:.75rem 1.375rem;font-weight:700;font-size:.96875rem;display:inline-flex;gap:.5625rem;align-items:center;min-height:3rem;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .demo-tab .mono{font-size:.75rem;color:var(--muted)}
+  .demo-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .demo-tab[aria-selected="true"] .mono{color:var(--accent-fill)}
+  .demo-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow)}
+  .demo-panel[hidden]{display:none}
+  .demo-head{padding:clamp(1.25rem,3.5vw,2rem);border-bottom:1px solid var(--line);background:var(--surface-2)}
+  .demo-head-top{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-start;justify-content:space-between}
+  .demo-head h3{font-size:clamp(1.25rem,2.8vw,1.6875rem);font-weight:820;max-width:26ch}
+  .concept-badge{
+    flex:none;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;border:1.5px dashed var(--accent);color:var(--accent);padding:.5rem .875rem;border-radius:var(--r-pill);
+  }
+  .pso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+  @media (max-width:51.25rem){.pso{grid-template-columns:minmax(0,1fr);gap:.75rem}}
+  .pso div{border-top:2px solid var(--line-strong);padding-top:.75rem}
+  .pso div:last-child{border-top-color:var(--accent-fill)}
+  .pso b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.375rem}
+  .pso span{font-size:.9375rem;color:var(--muted)}
+  .pso div:last-child span{color:var(--ink);font-weight:600}
+  .demo-body{padding:clamp(1.375rem,3.5vw,2.25rem)}
+  .demo-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,3rem)}
+  @media (max-width:51.25rem){.demo-grid{grid-template-columns:minmax(0,1fr)}}
+  .field-label{font-family:"IBM Plex Mono",monospace;font-size:.71875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .6875rem;font-weight:600}
+  .chip-row{display:flex;flex-wrap:wrap;gap:.5625rem;margin-bottom:1.625rem}
+  .chip{
+    border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);
+    padding:.6875rem 1.125rem;font-weight:600;font-size:.9375rem;min-height:2.875rem;text-align:left;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip small{display:block;font-size:.78125rem;color:var(--muted);font-weight:500}
+  .chip:hover{border-color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+  .chip[aria-pressed="true"] small{color:#33470d}
+  .summary-card{background:var(--dark);color:var(--dark-ink);border-radius:var(--r-m);padding:1.5rem;align-self:start}
+  .summary-card .field-label{color:var(--dark-muted)}
+  .summary-card .big{font-size:clamp(1.3125rem,3vw,1.625rem);font-weight:800;line-height:1.25;letter-spacing:-.01em;margin:0;min-height:2.5em}
+  .summary-card .rows{margin:1.125rem 0 0;padding:0;list-style:none;display:grid;gap:.625rem}
+  .summary-card .rows li{display:flex;justify-content:space-between;gap:1rem;font-size:.9375rem;border-top:1px solid var(--dark-line);padding-top:.625rem}
+  .summary-card .rows span{color:var(--dark-muted)}
+  .summary-card .rows b{text-align:right}
+  .summary-card .btn{width:100%;margin-top:1.375rem}
+  .owner-alert{margin-top:1rem;border:1px solid var(--dark-line);border-radius:.875rem;padding:.9375rem 1rem;display:none;gap:.75rem;align-items:flex-start;background:rgba(185,230,46,.08)}
+  .owner-alert.show{display:flex}
+  .owner-alert .bell{width:2.125rem;height:2.125rem;border-radius:.5625rem}
+  .owner-alert b{font-size:.90625rem;display:block}
+  .owner-alert span{font-size:.84375rem;color:var(--dark-muted)}
+  .reset-link{background:none;border:none;color:var(--dark-muted);text-decoration:underline;font-size:.875rem;padding:.625rem .25rem;min-height:2.75rem}
+  input[type="range"]{width:100%;accent-color:var(--accent);height:2.75rem;margin:0}
+  .range-ends{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .estimate{font-size:clamp(2.125rem,5vw,2.875rem);font-weight:900;letter-spacing:-.03em;line-height:1;margin:0}
+  .fineprint{font-size:.84375rem;color:var(--dark-muted);margin:1rem 0 0}
+
+  .dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-bottom:1.375rem}
+  @media (max-width:30rem){.dash-stats{gap:.5rem}.dash-stat{padding:.875rem}.dash-stat b{font-size:1.5rem}}
+  .dash-stat{background:var(--surface-2);border:1px solid var(--line);border-radius:1rem;padding:1.125rem}
+  .dash-stat b{display:block;font-size:2rem;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .dash-stat span{font-size:.84375rem;color:var(--muted);font-weight:600}
+  .dash-filters{display:flex;flex-wrap:wrap;gap:.5625rem;margin-bottom:1.125rem}
+  .req-list{display:grid;gap:.625rem;min-height:12rem}
+  .req{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.125rem;background:var(--surface)}
+  .req[hidden]{display:none}
+  .req .who{display:flex;gap:.875rem;align-items:center;min-width:0}
+  .avatar{width:2.75rem;height:2.75rem;flex:none;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.875rem}
+  .req b{font-size:1rem;display:block}
+  .req .meta{font-size:.84375rem;color:var(--muted)}
+  .status-btn{border-radius:var(--r-pill);padding:.625rem 1.125rem;font-weight:700;font-size:.875rem;min-height:2.75rem;border:1.5px solid var(--line-strong);background:var(--surface-2);color:var(--ink);display:inline-flex;gap:.5rem;align-items:center;transition:background .15s,color .15s}
+  .status-btn .dot{width:.5625rem;height:.5625rem;border-radius:50%;background:var(--warn);flex:none}
+  .status-btn[data-status="Contacted"] .dot{background:var(--info)}
+  .status-btn[data-status="Booked"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+  .status-btn[data-status="Booked"] .dot{background:var(--accent-ink)}
+  .dash-empty{border:1.5px dashed var(--line-strong);border-radius:1rem;padding:1.5rem;text-align:center;color:var(--muted)}
+  .dash-hint{color:var(--muted);font-size:.90625rem;margin:1rem 0 0}
+
+  /* ============ services ============ */
+  .svc-featured{
+    background:var(--dark);color:var(--dark-ink);border:1px solid var(--dark-line);border-radius:var(--r-l);
+    padding:clamp(1.75rem,4vw,2.75rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    gap:clamp(1.5rem,4vw,3rem);margin-bottom:1.125rem;
+  }
+  @media (max-width:51.25rem){.svc-featured{grid-template-columns:minmax(0,1fr)}}
+  .svc-featured .mono{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-fill);font-weight:600}
+  .svc-featured h3{font-size:clamp(1.625rem,3.4vw,2.25rem);font-weight:850;margin:.75rem 0 .875rem}
+  .svc-featured p{margin:0;color:var(--dark-muted);max-width:46ch}
+  .svc-featured .best{margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--dark-line);font-size:.90625rem}
+  .svc-featured .best b{color:var(--dark-ink)}
+  .check-list{margin:0;padding:0;list-style:none;display:grid;gap:.75rem;align-content:center}
+  .check-list li{display:flex;gap:.75rem;font-size:.96875rem;font-weight:550;align-items:flex-start}
+  .check-list svg{width:1.375rem;height:1.375rem;flex:none;color:var(--accent)}
+  .svc-featured .check-list svg{color:var(--accent-fill)}
+  .svc-rows{border-top:1px solid var(--line)}
+  .svc-row{display:grid;grid-template-columns:4rem minmax(0,1fr) minmax(0,1.2fr);gap:1.5rem;padding:1.75rem .25rem;border-bottom:1px solid var(--line);align-items:start}
+  .svc-row .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:.9375rem;padding-top:.375rem}
+  .svc-row h3{font-size:clamp(1.25rem,2.6vw,1.625rem);font-weight:820}
+  .svc-row .best{font-size:.875rem;color:var(--muted);margin:.5rem 0 0}
+  .svc-row .best b{color:var(--ink)}
+  .svc-row p.desc{margin:0;color:var(--muted)}
+  .svc-row ul{margin:.875rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+  .svc-row ul li{font-size:.84375rem;font-weight:600;border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:.375rem .8125rem}
+  @media (max-width:47.5rem){.svc-row{grid-template-columns:2.75rem minmax(0,1fr);gap:1rem}.svc-row .svc-body{grid-column:2}}
+  .care-strip{
+    margin-top:1.125rem;border:1.5px solid var(--accent);border-radius:var(--r-l);
+    padding:clamp(1.5rem,3.5vw,2.25rem);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;background:var(--surface);
+  }
+  .care-strip h3{font-size:1.375rem;font-weight:830}
+  .care-strip p{margin:.5rem 0 0;color:var(--muted);max-width:52ch}
+
+  /* ============ process + gates ============ */
+  .process{background:var(--dark);color:var(--dark-ink)}
+  .process .tag{color:var(--accent-fill)}
+  .process .lede{color:var(--dark-muted)}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--dark-line);border-radius:var(--r-l);overflow:hidden}
+  .step{padding:clamp(1.5rem,3vw,2.125rem);border-right:1px solid var(--dark-line)}
+  .step:last-child{border-right:none}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:.875rem;color:var(--accent-fill);font-weight:600}
+  .step h3{font-size:1.3125rem;font-weight:800;margin:2.5rem 0 .625rem}
+  .step p{margin:0;color:var(--dark-muted);font-size:.96875rem}
+  @media (max-width:56.25rem){.steps{grid-template-columns:1fr 1fr}.step{border-bottom:1px solid var(--dark-line)}.step:nth-child(2){border-right:none}.step:nth-child(3),.step:nth-child(4){border-bottom:none}}
+  @media (max-width:33.75rem){.steps{grid-template-columns:1fr}.step{border-right:none;border-bottom:1px solid var(--dark-line)}.step:last-child{border-bottom:none}.step h3{margin-top:1.25rem}}
+  .gates{margin-top:clamp(2.5rem,6vw,4rem)}
+  .gates h3{font-size:clamp(1.5rem,3.4vw,2.125rem);font-weight:840;max-width:24ch}
+  .gates .sub{color:var(--dark-muted);max-width:44rem;margin:.875rem 0 1.75rem}
+  .gate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.875rem}
+  @media (max-width:64rem){.gate-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:36rem){.gate-grid{grid-template-columns:1fr}}
+  .gate{border:1px solid var(--dark-line);border-radius:var(--r-m);padding:1.375rem;background:var(--dark-2)}
+  .gate svg{width:1.625rem;height:1.625rem;color:var(--accent-fill);margin-bottom:1rem}
+  .gate h4{margin:0 0 .5rem;font-size:1.0625rem;font-weight:800}
+  .gate p{margin:0;color:var(--dark-muted);font-size:.90625rem}
+
+  /* ============ quality ============ */
+  .quality-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.75rem,5vw,4rem);align-items:start}
+  @media (max-width:53.75rem){.quality-grid{grid-template-columns:minmax(0,1fr)}}
+  .q-list{display:grid;border-top:1px solid var(--line)}
+  .q-item{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:1rem;padding:1.5rem .125rem;border-bottom:1px solid var(--line)}
+  .q-item .ic{width:3rem;height:3rem;border-radius:.875rem;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+  .q-item .ic svg{width:1.375rem;height:1.375rem}
+  .q-item h3{font-size:1.1875rem;font-weight:800;margin-bottom:.3125rem}
+  .q-item p{margin:0;color:var(--muted);font-size:.96875rem}
+
+  /* ============ about ============ */
+  .about{background:var(--bg-2);border-block:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.75rem,5vw,4rem);align-items:start}
+  @media (max-width:53.75rem){.about-grid{grid-template-columns:minmax(0,1fr)}}
+  .about p.body{font-size:1.125rem;color:var(--muted);max-width:58ch}
+  .about p.body strong{color:var(--ink)}
+  .promise-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:clamp(1.5rem,3.5vw,2.125rem)}
+  .promise-card h3{font-size:1.3125rem;font-weight:820;margin-bottom:1rem}
+  .promise-card ul{margin:0;padding:0;list-style:none;display:grid;gap:.8125rem}
+  .promise-card li{display:flex;gap:.75rem;font-size:.96875rem;align-items:flex-start}
+  .promise-card li svg{width:1.125rem;height:1.125rem;flex:none;margin-top:.25rem;color:var(--accent)}
+
+  /* ============ faq ============ */
+  .faq-list{border-top:1px solid var(--line);max-width:53.75rem}
+  details{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;padding:1.5rem 2.5rem 1.5rem .125rem;font-size:clamp(1.0625rem,2.4vw,1.25rem);font-weight:750;position:relative;min-height:2.75rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:.5rem;top:50%;transform:translateY(-50%);font-family:"IBM Plex Mono",monospace;font-size:1.5rem;color:var(--accent);font-weight:500}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 .125rem 1.625rem;color:var(--muted);max-width:68ch}
+  details .a p{margin:0}
+
+  /* ============ contact ============ */
+  .contact{background:var(--dark);color:var(--dark-ink)}
+  .contact .tag{color:var(--accent-fill)}
+  .contact h2{max-width:16ch}
+  .contact .lede{color:var(--dark-muted)}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,3.5rem);align-items:start}
+  @media (max-width:53.75rem){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+  .brief-form{display:grid;gap:1rem}
+  .brief-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media (max-width:33.75rem){.brief-form .row2{grid-template-columns:1fr}}
+  .brief-form label{display:grid;gap:.5rem;font-weight:650;font-size:.9375rem}
+  .brief-form .hint{font-weight:500;font-size:.8125rem;color:var(--dark-muted)}
+  .brief-form input,.brief-form select,.brief-form textarea{
+    font:inherit;font-size:1rem;color:var(--dark-ink);background:rgba(255,255,255,.05);
+    border:1.5px solid var(--dark-line);border-radius:.8125rem;padding:.8125rem 1rem;min-height:3.125rem;width:100%;
+  }
+  .brief-form input:hover,.brief-form select:hover,.brief-form textarea:hover{border-color:var(--dark-muted)}
+  .brief-form textarea{min-height:6.5rem;resize:vertical}
+  .brief-form input::placeholder,.brief-form textarea::placeholder{color:#98a389}
+  .brief-form select option{color:#141810}
+  .brief-out{background:rgba(255,255,255,.04);border:1px solid var(--dark-line);border-radius:var(--r-l);padding:clamp(1.375rem,3vw,1.875rem)}
+  .brief-out .field-label{color:var(--dark-muted)}
+  .brief-text{font-family:"IBM Plex Mono",monospace;font-size:.90625rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin:0;color:var(--dark-ink);min-height:11.5rem}
+  .brief-out .btn{width:100%;margin-top:1.25rem}
+  .copy-note{font-size:.875rem;color:var(--dark-muted);margin:.875rem 0 0;text-align:center;min-height:1.4em}
+  .copy-note b{color:var(--accent-fill)}
+  .contact-slot{margin-top:1.125rem;border:1.5px dashed var(--dark-line);border-radius:1rem;padding:1.125rem;color:var(--dark-muted);font-size:.90625rem;text-align:center}
+  .contact-slot b{color:var(--dark-ink)}
+  .next-steps{margin:1.5rem 0 0;padding:0;list-style:none;display:grid;gap:.625rem;color:var(--dark-muted);font-size:.9375rem}
+  .next-steps li{display:flex;gap:.75rem;align-items:baseline}
+  .next-steps .n{font-family:"IBM Plex Mono",monospace;color:var(--accent-fill);font-weight:600;font-size:.8125rem;flex:none}
+
+  footer{padding:2.375rem 0 calc(2.375rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:.875rem;align-items:center;justify-content:space-between}
+  .foot-in .mono{font-size:.78125rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .foot-in a{font-weight:650;text-decoration:none;padding:.625rem .25rem;min-height:2.75rem;display:inline-flex;align-items:center}
+
+  /* motion: state only, and only when welcome */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 10-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 004 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14a8 8 0 1116 0"/><path d="M12 14l4-4"/><path d="M2.5 18h19"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-test" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 001.8 3h11.4a2 2 0 001.8-3L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M4 9.5c2.7.7 5.3 1 8 1s5.3-.3 8-1M12 10.5V15l-3 6M12 15l3 6"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 3v4h-4"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Abenezer — home">
+      <span class="mark" aria-hidden="true">&lt;/&gt;</span>
+      <span>Abenezer<small>Website developer</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#demos">Concept demos</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#quality">Quality</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-solid nav-cta" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-layout">
+      <div>
+        <span class="tag">I'm Abenezer, a website developer</span>
+        <h1>Capture the booking <span class="hl">before your competitor answers.</span></h1>
+        <p class="hero-sub">I build <strong>websites, booking systems and custom software</strong> for businesses that run on calls, bookings and quote requests — starting with independent auto repair shops. Your customer requests in under a minute. You get alerted instantly. Nothing waits until morning.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#demos">Try the live demos <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="#contact">Start a project</a>
+        </div>
+        <ul class="hero-proof">
+          <li><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span> Requests captured 24/7, even after hours</li>
+          <li><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span> Instant owner alerts — no lost leads</li>
+          <li><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span> Secure, tested, fast on real phones</li>
+          <li><span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span> Managed monthly, not abandoned at launch</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="browser dark-zone" aria-label="Concept demo preview of an auto repair booking website">
+          <div class="browser-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url">your-shop.example</span>
+            <span class="concept-pill">Concept demo</span>
+          </div>
+          <div class="bb-copy">
+            <span class="mono">Independent auto repair</span>
+            <h3>Book your repair in under a minute.</h3>
+            <p>Clear services, honest next steps, and a request that lands with the owner instantly — even at 9&nbsp;pm on a Sunday.</p>
+          </div>
+          <div class="bb-widget">
+            <h4>Request an appointment</h4>
+            <p class="wsub">Try it — pick a service and a time, watch the owner alert.</p>
+            <p class="w-label" id="heroSvcLabel">Service</p>
+            <div class="slot-row" role="group" aria-labelledby="heroSvcLabel" id="heroServices">
+              <button type="button" class="slot" aria-pressed="true" data-service="Brake inspection">Brake inspection</button>
+              <button type="button" class="slot" aria-pressed="false" data-service="Oil service">Oil service</button>
+              <button type="button" class="slot" aria-pressed="false" data-service="Diagnostics">Diagnostics</button>
+            </div>
+            <p class="w-label" id="heroTimeLabel">Preferred time</p>
+            <div class="slot-row" role="group" aria-labelledby="heroTimeLabel" id="heroTimes">
+              <button type="button" class="slot" aria-pressed="true" data-time="Tomorrow · 9:00 AM">Tomorrow 9:00</button>
+              <button type="button" class="slot" aria-pressed="false" data-time="Tomorrow · 1:30 PM">Tomorrow 1:30</button>
+              <button type="button" class="slot" aria-pressed="false" data-time="Friday · 10:00 AM">Friday 10:00</button>
+            </div>
+            <div class="alert-card" role="status">
+              <span class="bell" aria-hidden="true"><svg class="icon"><use href="#i-bell"/></svg></span>
+              <div>
+                <b>Owner alert preview</b>
+                <span id="heroAlert">New request — Brake inspection, Tomorrow · 9:00 AM. Tap to confirm or reschedule.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hero-note">A working concept, not a client site. Three full demos are below — click through them.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true">
+    <div class="wrap strip-in">
+      <span><b>Websites</b> that convert</span>
+      <span><b>Booking</b> systems</span>
+      <span><b>Quote</b> requests</span>
+      <span><b>Owner</b> dashboards</span>
+      <span><b>Secure</b> forms &amp; login</span>
+      <span><b>Monthly</b> management</span>
+    </div>
+  </div>
+
+  <!-- PROBLEM → OUTCOMES -->
+  <section aria-labelledby="outcomes-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">The problem I solve</span>
+        <h2 id="outcomes-h">Most small-business websites are brochures. Yours should do a job.</h2>
+        <p class="lede">A customer with a problem searches on their phone, usually after hours. If your site can't take the request right then, they don't wait — they tap the next result. I build the system that stops that leak.</p>
+      </div>
+      <div class="outcome-list">
+        <div class="outcome">
+          <span class="n">/ 01</span>
+          <h3>Get found &amp; trusted</h3>
+          <p>Fast, clear pages that answer what you do, where you are, and why you're the safe choice — on the phone in your customer's hand, on whatever signal they have.</p>
+        </div>
+        <div class="outcome">
+          <span class="n">/ 02</span>
+          <h3>Capture requests 24/7</h3>
+          <p>Booking and quote forms that work after hours, on weekends, and while you're busy with the customer standing in front of you.</p>
+        </div>
+        <div class="outcome">
+          <span class="n">/ 03</span>
+          <h3>Follow up without chasing</h3>
+          <p>Instant owner alerts and one simple dashboard, so every request is seen, answered and tracked. Nothing sits in a voicemail box until Monday.</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div class="compare-card">
+          <span class="mono">The typical website</span>
+          <h3>Looks fine. Loses the job.</h3>
+          <ul>
+            <li><svg class="x" aria-hidden="true"><use href="#i-x"/></svg> “Call us” — and the shop is closed, or the line is busy</li>
+            <li><svg class="x" aria-hidden="true"><use href="#i-x"/></svg> No booking, no quote form, no way to act after hours</li>
+            <li><svg class="x" aria-hidden="true"><use href="#i-x"/></svg> Slow on phones, hard to read, easy to abandon</li>
+            <li><svg class="x" aria-hidden="true"><use href="#i-x"/></svg> Nobody maintains it, so it quietly breaks</li>
+          </ul>
+        </div>
+        <div class="compare-card win dark-zone">
+          <span class="mono">What I build</span>
+          <h3>A system that earns while you work.</h3>
+          <ul>
+            <li><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg> Book or request a quote in under a minute, any hour</li>
+            <li><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg> You are alerted instantly and confirm with one tap</li>
+            <li><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg> Fast, readable and accessible on every phone</li>
+            <li><svg class="ok" aria-hidden="true"><use href="#i-check"/></svg> Tested before launch, managed every month after</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section class="demos" id="demos" aria-labelledby="demos-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Concept demos — try them</span>
+        <h2 id="demos-h">Don't take my word for it. Click around.</h2>
+        <p class="lede">Working concept demos that show exactly what I can ship for a business like yours. They are demonstrations, clearly labeled — not client projects, no borrowed logos, no invented results.</p>
+      </div>
+
+      <div class="demo-tabs" role="tablist" aria-label="Concept demos">
+        <button type="button" class="demo-tab" role="tab" id="tab-booking" aria-selected="true" aria-controls="panel-booking"><span class="mono">01</span> Auto shop booking</button>
+        <button type="button" class="demo-tab" role="tab" id="tab-quote" aria-selected="false" aria-controls="panel-quote" tabindex="-1"><span class="mono">02</span> Quote request</button>
+        <button type="button" class="demo-tab" role="tab" id="tab-dash" aria-selected="false" aria-controls="panel-dash" tabindex="-1"><span class="mono">03</span> Owner dashboard</button>
+      </div>
+
+      <!-- Demo 1 -->
+      <div class="demo-panel" role="tabpanel" id="panel-booking" aria-labelledby="tab-booking">
+        <div class="demo-head">
+          <div class="demo-head-top">
+            <h3>Booking website for an independent auto shop</h3>
+            <span class="concept-badge">Concept demo</span>
+          </div>
+          <div class="pso">
+            <div><b>Problem</b><span>After-hours customers can't book, so they call the next shop in the morning — or tonight.</span></div>
+            <div><b>System</b><span>Three-tap booking: service, day, time. No account, no phone tag.</span></div>
+            <div><b>Owner outcome</b><span>Instant alert with everything needed to confirm or reschedule in one tap.</span></div>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-grid">
+            <div>
+              <p class="field-label" id="bkSvcLabel">1 · Choose a service</p>
+              <div class="chip-row" role="group" aria-labelledby="bkSvcLabel" id="bkServices">
+                <button type="button" class="chip" aria-pressed="true" data-service="Brake inspection" data-duration="About 45 min">Brake inspection<small>About 45 min</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-service="Oil &amp; filter service" data-duration="About 60 min">Oil &amp; filter service<small>About 60 min</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-service="Check-engine diagnostics" data-duration="About 90 min">Check-engine diagnostics<small>About 90 min</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-service="Tire rotation" data-duration="About 40 min">Tire rotation<small>About 40 min</small></button>
+              </div>
+              <p class="field-label" id="bkDayLabel">2 · Pick a day</p>
+              <div class="chip-row" role="group" aria-labelledby="bkDayLabel" id="bkDays">
+                <button type="button" class="chip" aria-pressed="true" data-day="Tomorrow">Tomorrow</button>
+                <button type="button" class="chip" aria-pressed="false" data-day="Friday">Friday</button>
+                <button type="button" class="chip" aria-pressed="false" data-day="Saturday">Saturday</button>
+                <button type="button" class="chip" aria-pressed="false" data-day="Monday">Monday</button>
+              </div>
+              <p class="field-label" id="bkTimeLabel">3 · Pick a time</p>
+              <div class="chip-row" role="group" aria-labelledby="bkTimeLabel" id="bkTimes">
+                <button type="button" class="chip" aria-pressed="true" data-time="9:00 AM">9:00 AM</button>
+                <button type="button" class="chip" aria-pressed="false" data-time="10:30 AM">10:30 AM</button>
+                <button type="button" class="chip" aria-pressed="false" data-time="1:30 PM">1:30 PM</button>
+                <button type="button" class="chip" aria-pressed="false" data-time="3:00 PM">3:00 PM</button>
+              </div>
+            </div>
+            <div class="summary-card dark-zone">
+              <p class="field-label">Your request</p>
+              <p class="big" id="bkSummary">Brake inspection — Tomorrow at 9:00 AM</p>
+              <ul class="rows">
+                <li><span>Service</span><b id="bkRowService">Brake inspection</b></li>
+                <li><span>Time needed</span><b id="bkRowDuration">About 45 min</b></li>
+                <li><span>When</span><b id="bkRowWhen">Tomorrow · 9:00 AM</b></li>
+                <li><span>Status</span><b id="bkRowStatus">Ready to send</b></li>
+              </ul>
+              <button type="button" class="btn btn-solid" id="bkConfirm">Send booking request</button>
+              <div class="owner-alert" id="bkAlert" role="status">
+                <span class="bell" aria-hidden="true"><svg class="icon"><use href="#i-bell"/></svg></span>
+                <div>
+                  <b>Owner alerted instantly</b>
+                  <span id="bkAlertText">New booking request received.</span>
+                </div>
+              </div>
+              <button type="button" class="reset-link" id="bkReset" hidden>Reset demo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo 2 -->
+      <div class="demo-panel" role="tabpanel" id="panel-quote" aria-labelledby="tab-quote" hidden>
+        <div class="demo-head">
+          <div class="demo-head-top">
+            <h3>Instant quote request for a service business</h3>
+            <span class="concept-badge">Concept demo</span>
+          </div>
+          <div class="pso">
+            <div><b>Problem</b><span>“Call for pricing” sends price-shoppers to a competitor who answers with a number.</span></div>
+            <div><b>System</b><span>Three questions, an honest ballpark range, and the details captured up front.</span></div>
+            <div><b>Owner outcome</b><span>A qualified lead arrives with job type, timing and size already filled in.</span></div>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-grid">
+            <div>
+              <p class="field-label" id="qJobLabel">1 · What kind of job?</p>
+              <div class="chip-row" role="group" aria-labelledby="qJobLabel" id="qJobs">
+                <button type="button" class="chip" aria-pressed="true" data-job="Repair" data-base="180">Repair<small>Fix something broken</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-job="Installation" data-base="450">Installation<small>New equipment or setup</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-job="Maintenance plan" data-base="120">Maintenance plan<small>Regular scheduled care</small></button>
+              </div>
+              <p class="field-label" id="qUrgLabel">2 · How soon?</p>
+              <div class="chip-row" role="group" aria-labelledby="qUrgLabel" id="qUrgency">
+                <button type="button" class="chip" aria-pressed="true" data-urgency="Standard timing" data-mult="1">Standard<small>Next available slot</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-urgency="This week" data-mult="1.15">This week<small>Priority scheduling</small></button>
+                <button type="button" class="chip" aria-pressed="false" data-urgency="Urgent" data-mult="1.35">Urgent<small>As soon as possible</small></button>
+              </div>
+              <p class="field-label"><label for="qSize">3 · Job size — <span id="qSizeVal">Medium</span></label></p>
+              <input type="range" id="qSize" min="1" max="5" step="1" value="3">
+              <div class="range-ends" aria-hidden="true"><span>Small</span><span>Large</span></div>
+            </div>
+            <div class="summary-card dark-zone">
+              <p class="field-label">Illustrative estimate</p>
+              <p class="estimate num" id="qEstimate">$270–$350</p>
+              <ul class="rows">
+                <li><span>Job</span><b id="qRowJob">Repair</b></li>
+                <li><span>Timing</span><b id="qRowUrgency">Standard timing</b></li>
+                <li><span>Size</span><b id="qRowSize">Medium</b></li>
+              </ul>
+              <p class="fineprint">Illustrative range only — a real build uses the business's own pricing rules, and the final quote is always confirmed by the owner before work starts.</p>
+              <button type="button" class="btn btn-solid" id="qSend">Request this quote</button>
+              <div class="owner-alert" id="qAlert" role="status">
+                <span class="bell" aria-hidden="true"><svg class="icon"><use href="#i-bell"/></svg></span>
+                <div>
+                  <b>Qualified lead sent to the owner</b>
+                  <span id="qAlertText">Job type, timing and size included.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demo 3 -->
+      <div class="demo-panel" role="tabpanel" id="panel-dash" aria-labelledby="tab-dash" hidden>
+        <div class="demo-head">
+          <div class="demo-head-top">
+            <h3>Owner dashboard — every request in one place</h3>
+            <span class="concept-badge">Concept demo</span>
+          </div>
+          <div class="pso">
+            <div><b>Problem</b><span>Requests scattered across voicemail, texts and sticky notes get answered late — or never.</span></div>
+            <div><b>System</b><span>One list, clear statuses, filters. Tap to move a request forward.</span></div>
+            <div><b>Owner outcome</b><span>You always know who still needs a reply, at a glance, from your phone.</span></div>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="dash-stats">
+            <div class="dash-stat"><b class="num" id="statNew">2</b><span>New requests</span></div>
+            <div class="dash-stat"><b class="num" id="statContacted">2</b><span>Contacted</span></div>
+            <div class="dash-stat"><b class="num" id="statBooked">1</b><span>Booked</span></div>
+          </div>
+          <div class="dash-filters" role="group" aria-label="Filter requests by status" id="dashFilters">
+            <button type="button" class="chip" aria-pressed="true" data-filter="All">All</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="New">New</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="Contacted">Contacted</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="Booked">Booked</button>
+          </div>
+          <div class="req-list" id="reqList"></div>
+          <p class="dash-hint">Try it: tap a status to move a request <b>New → Contacted → Booked</b>. Counters and filters update instantly. Sample requests, shown for demonstration.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Services</span>
+        <h2 id="services-h">Built fast. Tested properly. Managed monthly.</h2>
+        <p class="lede">One person responsible for the whole thing — research, design, build, launch, and the follow-through after. No hand-offs, no disappearing after payment.</p>
+      </div>
+
+      <article class="svc-featured dark-zone">
+        <div>
+          <span class="mono">01 · First focus</span>
+          <h3>Booking websites for auto shops</h3>
+          <p>A complete website plus booking and quote capture, built for independent repair shops losing after-hours customers to whoever answers first.</p>
+          <p class="best"><b>Best for:</b> independent auto repair shops with no website — or one that can't take a booking.</p>
+        </div>
+        <ul class="check-list">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Service pages customers actually understand</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Booking &amp; quote request forms, open 24/7</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Instant owner alerts for every request</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> One-tap call, directions and hours</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg> Owner dashboard to track every lead</li>
+        </ul>
+      </article>
+
+      <div class="svc-rows">
+        <article class="svc-row">
+          <span class="n">/ 02</span>
+          <div>
+            <h3>Modern business websites</h3>
+            <p class="best"><b>Best for:</b> trades, clinics, studios, consultants, local services.</p>
+          </div>
+          <div class="svc-body">
+            <p class="desc">Fast, secure, mobile-first websites designed around the one action you want visitors to take — call, book, or request a quote.</p>
+            <ul><li>Clear offer &amp; services</li><li>Spam-protected forms</li><li>Search-ready structure</li><li>Accessible on every device</li></ul>
+          </div>
+        </article>
+        <article class="svc-row">
+          <span class="n">/ 03</span>
+          <div>
+            <h3>Booking &amp; quote systems</h3>
+            <p class="best"><b>Best for:</b> businesses booking by phone tag and sticky note.</p>
+          </div>
+          <div class="svc-body">
+            <p class="desc">Already have a website? Add the system that turns visitors into requests you can track — without rebuilding everything.</p>
+            <ul><li>Appointment flows</li><li>Owner alerts</li><li>Request dashboard</li><li>Follow-up reminders</li></ul>
+          </div>
+        </article>
+        <article class="svc-row">
+          <span class="n">/ 04</span>
+          <div>
+            <h3>Custom software &amp; dashboards</h3>
+            <p class="best"><b>Best for:</b> teams outgrowing spreadsheets and group chats.</p>
+          </div>
+          <div class="svc-body">
+            <p class="desc">Small, focused tools that remove repetitive work: intake forms, internal dashboards, customer portals with secure login.</p>
+            <ul><li>Secure accounts</li><li>Role-based access</li><li>Your data, exportable</li><li>Tightly scoped</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="care-strip">
+        <div>
+          <h3>Monthly management &amp; care — included with every build</h3>
+          <p>Launch is the start, not the finish. Updates, backups, small changes, and checking that forms and alerts keep working — so your website keeps earning instead of quietly breaking.</p>
+        </div>
+        <a class="btn btn-solid" href="#contact">Talk about your project <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS + GATES -->
+  <section class="process dark-zone" id="process" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Process</span>
+        <h2 id="process-h">A clear process. No surprises.</h2>
+        <p class="lede">You always know what's happening, what it costs, and what comes next. Scope and price are agreed in writing before building starts.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="n">STEP 01</span>
+          <h3>Research first</h3>
+          <p>We talk about your business and customers. I research your market and competitors before proposing anything — the plan fits your problem, not a template.</p>
+        </div>
+        <div class="step">
+          <span class="n">STEP 02</span>
+          <h3>Plan in writing</h3>
+          <p>You see the structure, pages and booking flow first, with a clear written scope and quote. Nothing is built on guesswork.</p>
+        </div>
+        <div class="step">
+          <span class="n">STEP 03</span>
+          <h3>Build &amp; test</h3>
+          <p>I build with modern tools, then test like a skeptic: forms, alerts, phones, slow connections, wrong inputs, and what happens when something fails.</p>
+        </div>
+        <div class="step">
+          <span class="n">STEP 04</span>
+          <h3>Launch &amp; manage</h3>
+          <p>We launch together, verify everything live, and I manage updates, backups and improvements monthly. You run your business; I run the website.</p>
+        </div>
+      </div>
+
+      <div class="gates">
+        <h3>Four checks before anything reaches your customers</h3>
+        <p class="sub">Every project passes the same gates. This is how “built fast” stays compatible with “built properly.”</p>
+        <div class="gate-grid">
+          <div class="gate">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <h4>1 · Research gate</h4>
+            <p>Buyer, problem and must-haves defined before design. If it won't help you get or serve customers, it doesn't get built.</p>
+          </div>
+          <div class="gate">
+            <svg aria-hidden="true"><use href="#i-shield"/></svg>
+            <h4>2 · Security gate</h4>
+            <p>No secrets in public code, access checked on the server, forms validated and rate-limited, HTTPS and safe defaults everywhere.</p>
+          </div>
+          <div class="gate">
+            <svg aria-hidden="true"><use href="#i-layout"/></svg>
+            <h4>3 · Interface gate</h4>
+            <p>Checked on narrow phones, tablets, desktop and zoomed screens. Readable contrast, clear labels, big tap targets, full keyboard support.</p>
+          </div>
+          <div class="gate">
+            <svg aria-hidden="true"><use href="#i-gauge"/></svg>
+            <h4>4 · Performance gate</h4>
+            <p>Lean pages, optimized media, minimal scripts, no layout jumping around while it loads. Fast for customers, kind to search rankings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section id="quality" aria-labelledby="quality-h">
+    <div class="wrap">
+      <div class="quality-grid">
+        <div>
+          <span class="tag">Quality, security &amp; testing</span>
+          <h2 id="quality-h" style="margin-top:1rem">Fast to build never means sloppy to ship.</h2>
+          <p class="lede" style="margin-top:1.125rem">Modern tools, professional process: clear scope, secure code, and thorough testing before anything reaches your customers. In plain language, here's what that means for you.</p>
+          <a class="btn btn-ghost" href="#contact" style="margin-top:1.625rem">Ask me anything <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="q-list">
+          <div class="q-item">
+            <span class="ic" aria-hidden="true"><svg><use href="#i-lock"/></svg></span>
+            <div>
+              <h3>Your customers' data stays protected</h3>
+              <p>Encrypted connections (HTTPS), validated forms with spam and abuse protection, secure login where accounts exist, and access limited to only the people who need it. Passwords and keys never sit in public code.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="ic" aria-hidden="true"><svg><use href="#i-test"/></svg></span>
+            <div>
+              <h3>Tested before launch, not on your customers</h3>
+              <p>Every form, alert and booking flow is tested end-to-end — including empty fields, wrong inputs, and failure cases. You get a working system, not a demo that breaks on the first real request.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+            <div>
+              <h3>Fast and usable on real phones</h3>
+              <p>Most customers are on a phone, possibly on weak signal, possibly with one hand free. Pages stay lean and mobile-first, and the call/book action is always in reach.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="ic" aria-hidden="true"><svg><use href="#i-access"/></svg></span>
+            <div>
+              <h3>Accessible to everyone</h3>
+              <p>Readable type, strong contrast, proper labels, visible focus and keyboard-friendly controls — because a customer who can't use your site can't book with you.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="ic" aria-hidden="true"><svg><use href="#i-backup"/></svg></span>
+            <div>
+              <h3>Backed up &amp; maintained</h3>
+              <p>Regular backups, updates and health checks under monthly management. If something breaks, it's my problem to fix — not a surprise you hear about from a customer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <span class="tag">About</span>
+          <h2 id="about-h" style="margin-top:1rem">I'm Abenezer, a website developer.</h2>
+          <p class="body" style="margin-top:1.25rem">My first focus is <strong>independent auto repair shops</strong> — businesses doing great work in the bay while their website, if they have one, quietly loses them bookings. On social media you can find me as <strong>Dev Abenezer (@devabenezer)</strong>.</p>
+          <p class="body">The same system works far beyond auto repair: any business that runs on calls, bookings and quote requests. That's what I build — <strong>websites and software that solve a real problem, shipped fast and managed properly.</strong></p>
+          <p class="body">When you work with me, you talk to the person building it. No account managers, no hand-offs, no disappearing after launch.</p>
+        </div>
+        <div class="promise-card">
+          <h3>What you can hold me to</h3>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg> Honest scope and price, agreed in writing before work starts</li>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg> No fake clients, fake reviews, or guaranteed-results promises</li>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg> You see progress and test the real thing before launch</li>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg> Your domain, your data, your accounts — you own them</li>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg> Monthly management so the site keeps working after launch</li>
+            <li><svg aria-hidden="true"><use href="#i-arrow"/></svg> Straight answers, including “that's not worth building”</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faq-h">Questions owners actually ask.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>What exactly do you build?</summary>
+          <div class="a"><p>Modern business websites, booking and quote-request systems, owner dashboards, and small custom software with secure login. My first focus is booking websites for independent auto repair shops, and the same approach fits other local service businesses.</p></div>
+        </details>
+        <details>
+          <summary>How do you build fast without cutting corners?</summary>
+          <div class="a"><p>I research first, plan in writing, and build with modern tools — then every project passes security, interface and performance checks before launch. Speed in building, discipline in shipping. You get both, not one at the expense of the other.</p></div>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <div class="a"><p>It depends on scope: a focused website with booking capture is a different job from custom software. After a short conversation about what you need, you get a clear written quote before any work starts — no hourly meters running, no surprise invoices.</p></div>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <div class="a"><p>A focused business website with booking is typically a matter of weeks, not months, once content and decisions are ready. I'll give you a realistic timeline with the quote and update you as it progresses.</p></div>
+        </details>
+        <details>
+          <summary>Do I own my website and data?</summary>
+          <div class="a"><p>Yes. Your domain, your content, your customer requests and your accounts belong to you. I manage them on your behalf under monthly care, and you can export your data or move on at any time.</p></div>
+        </details>
+        <details>
+          <summary>What happens after launch?</summary>
+          <div class="a"><p>Monthly management: updates, backups, small content changes, and checking that forms and alerts still work. If you ever need a bigger change — a new service page, a new feature — we scope it clearly first.</p></div>
+        </details>
+        <details>
+          <summary>Can you guarantee more bookings?</summary>
+          <div class="a"><p>No honest developer can guarantee that — it depends on your market, reviews and pricing too. What I guarantee is the system: a fast, trustworthy website that captures requests 24/7, alerts you instantly, and is tested and maintained properly.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact dark-zone" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:2.25rem">
+        <span class="tag">Start a project</span>
+        <h2 id="contact-h">Tell me what your business needs.</h2>
+        <p class="lede">Answer a few short questions and this builds a clean project brief you can copy and send me. Two minutes now saves a week of back-and-forth later.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="brief-form" id="briefForm">
+          <div class="row2">
+            <label for="fName">Your name
+              <input type="text" id="fName" placeholder="e.g. Jordan" autocomplete="name">
+            </label>
+            <label for="fBusiness">Your business
+              <input type="text" id="fBusiness" placeholder="e.g. Independent auto repair shop" autocomplete="organization">
+            </label>
+          </div>
+          <label for="fNeed">What do you need?
+            <select id="fNeed">
+              <option>A new website with booking</option>
+              <option>A new business website</option>
+              <option>Booking / quote system for my current site</option>
+              <option>Custom software or dashboard</option>
+              <option>Not sure yet — I need advice</option>
+            </select>
+          </label>
+          <label for="fProblem">Biggest problem right now
+            <select id="fProblem">
+              <option>Customers can't book or request a quote online</option>
+              <option>We have no website, or it's outdated</option>
+              <option>Requests get lost or answered too late</option>
+              <option>Too much manual work / spreadsheets</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label for="fTimeline">Timeline
+            <select id="fTimeline">
+              <option>As soon as possible</option>
+              <option>Within the next month</option>
+              <option>Next 2–3 months</option>
+              <option>Just exploring</option>
+            </select>
+          </label>
+          <label for="fNotes">Anything else I should know? <span class="hint">Optional — current website, must-have features…</span>
+            <textarea id="fNotes" placeholder="e.g. Current site is just a Facebook page. We need booking plus quote requests."></textarea>
+          </label>
+        </form>
+        <div>
+          <div class="brief-out">
+            <p class="field-label">Your project brief</p>
+            <p class="brief-text" id="briefText"></p>
+            <button type="button" class="btn btn-solid" id="copyBrief">Copy project brief</button>
+            <p class="copy-note" id="copyNote" role="status">Then send it to Abenezer — <b>DM “BUILD”</b> to start.</p>
+          </div>
+          <div class="contact-slot">
+            <b>Social: Dev Abenezer · @devabenezer</b><br>
+            Email and WhatsApp details will be added here once confirmed — no placeholder addresses, no fake links.
+          </div>
+          <ul class="next-steps">
+            <li><span class="n">01</span> You send the brief — no commitment.</li>
+            <li><span class="n">02</span> We talk through your problem and options, honestly.</li>
+            <li><span class="n">03</span> You get a written scope and quote before any work starts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="mono">Abenezer · Website developer</span>
+    <span class="mono">Social: Dev Abenezer · @devabenezer</span>
+    <span class="mono">© 2026 Abenezer</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* mobile menu */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  function setMenu(open){
+    navLinks.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuBtn.addEventListener("click", function(){
+    setMenu(!navLinks.classList.contains("open"));
+  });
+  navLinks.addEventListener("click", function(e){
+    if(e.target.tagName === "A") setMenu(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && navLinks.classList.contains("open")){
+      setMenu(false); menuBtn.focus();
+    }
+  });
+
+  /* single-select chip group helper */
+  function chipGroup(id, onChange){
+    var box = document.getElementById(id);
+    var chips = Array.prototype.slice.call(box.querySelectorAll(".chip, .slot"));
+    chips.forEach(function(chip){
+      chip.addEventListener("click", function(){
+        chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+        chip.setAttribute("aria-pressed","true");
+        onChange(chip);
+      });
+    });
+  }
+
+  /* hero widget */
+  var heroService = "Brake inspection", heroTime = "Tomorrow · 9:00 AM";
+  function heroUpdate(){
+    document.getElementById("heroAlert").textContent =
+      "New request — " + heroService + ", " + heroTime + ". Tap to confirm or reschedule.";
+  }
+  chipGroup("heroServices", function(c){ heroService = c.getAttribute("data-service"); heroUpdate(); });
+  chipGroup("heroTimes", function(c){ heroTime = c.getAttribute("data-time"); heroUpdate(); });
+
+  /* demo tabs (click + arrow/Home/End keys) */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".demo-tab"));
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var selected = t === tab;
+      t.setAttribute("aria-selected", selected ? "true" : "false");
+      t.tabIndex = selected ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !selected;
+    });
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ selectTab(tab, false); });
+    tab.addEventListener("keydown", function(e){
+      var next = null;
+      if(e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      else if(e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if(e.key === "Home") next = tabs[0];
+      else if(e.key === "End") next = tabs[tabs.length - 1];
+      if(next){ e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* booking demo */
+  var bk = { service:"Brake inspection", duration:"About 45 min", day:"Tomorrow", time:"9:00 AM", sent:false };
+  function bkUpdate(){
+    document.getElementById("bkSummary").textContent = bk.service + " — " + bk.day + " at " + bk.time;
+    document.getElementById("bkRowService").textContent = bk.service;
+    document.getElementById("bkRowDuration").textContent = bk.duration;
+    document.getElementById("bkRowWhen").textContent = bk.day + " · " + bk.time;
+    document.getElementById("bkRowStatus").textContent = bk.sent ? "Sent — owner alerted" : "Ready to send";
+  }
+  function bkDirty(){
+    if(bk.sent){
+      bk.sent = false;
+      document.getElementById("bkAlert").classList.remove("show");
+      document.getElementById("bkConfirm").textContent = "Send booking request";
+      document.getElementById("bkReset").hidden = true;
+    }
+    bkUpdate();
+  }
+  chipGroup("bkServices", function(c){
+    bk.service = c.getAttribute("data-service").replace(/&amp;/g,"&");
+    bk.duration = c.getAttribute("data-duration");
+    bkDirty();
+  });
+  chipGroup("bkDays", function(c){ bk.day = c.getAttribute("data-day"); bkDirty(); });
+  chipGroup("bkTimes", function(c){ bk.time = c.getAttribute("data-time"); bkDirty(); });
+  document.getElementById("bkConfirm").addEventListener("click", function(){
+    bk.sent = true;
+    this.textContent = "Request sent ✓";
+    document.getElementById("bkAlertText").textContent =
+      "New booking request: " + bk.service + ", " + bk.day + " at " + bk.time +
+      ". The shop confirms or offers another time — the customer is never left guessing.";
+    document.getElementById("bkAlert").classList.add("show");
+    document.getElementById("bkReset").hidden = false;
+    bkUpdate();
+  });
+  document.getElementById("bkReset").addEventListener("click", bkDirty);
+  bkUpdate();
+
+  /* quote demo */
+  var q = { job:"Repair", base:180, urgency:"Standard timing", mult:1, size:3 };
+  var sizeNames = ["","Small","Small–medium","Medium","Medium–large","Large"];
+  var sizeMult = [0,0.7,0.85,1,1.3,1.7];
+  function money(n){ return "$" + (Math.round(n/10)*10).toLocaleString("en-US"); }
+  function qUpdate(){
+    var mid = q.base * q.mult * sizeMult[q.size] * 1.5;
+    document.getElementById("qEstimate").textContent = money(mid*0.88) + "–" + money(mid*1.14);
+    document.getElementById("qRowJob").textContent = q.job;
+    document.getElementById("qRowUrgency").textContent = q.urgency;
+    document.getElementById("qRowSize").textContent = sizeNames[q.size];
+    document.getElementById("qSizeVal").textContent = sizeNames[q.size];
+  }
+  function qDirty(){
+    document.getElementById("qAlert").classList.remove("show");
+    document.getElementById("qSend").textContent = "Request this quote";
+    qUpdate();
+  }
+  chipGroup("qJobs", function(c){
+    q.job = c.getAttribute("data-job");
+    q.base = parseFloat(c.getAttribute("data-base"));
+    qDirty();
+  });
+  chipGroup("qUrgency", function(c){
+    q.urgency = c.getAttribute("data-urgency");
+    q.mult = parseFloat(c.getAttribute("data-mult"));
+    qDirty();
+  });
+  document.getElementById("qSize").addEventListener("input", function(){
+    q.size = parseInt(this.value, 10);
+    qDirty();
+  });
+  document.getElementById("qSend").addEventListener("click", function(){
+    document.getElementById("qAlertText").textContent =
+      q.job + " · " + q.urgency + " · " + sizeNames[q.size] + " job · estimate " +
+      document.getElementById("qEstimate").textContent + " — sent with the customer's details, ready to confirm.";
+    document.getElementById("qAlert").classList.add("show");
+    this.textContent = "Quote request sent ✓";
+  });
+  qUpdate();
+
+  /* dashboard demo (focus is restored after re-render) */
+  var requests = [
+    { initials:"JM", name:"J. M.", detail:"Brake inspection · Tomorrow 9:00 AM", status:"New" },
+    { initials:"SR", name:"S. R.", detail:"Check-engine diagnostics · Tomorrow 1:30 PM", status:"New" },
+    { initials:"TK", name:"T. K.", detail:"Oil & filter service · Friday 10:30 AM", status:"Contacted" },
+    { initials:"AL", name:"A. L.", detail:"Quote: brake pads + rotors · awaiting reply", status:"Contacted" },
+    { initials:"DP", name:"D. P.", detail:"Tire rotation · Saturday 9:00 AM", status:"Booked" }
+  ];
+  var order = ["New","Contacted","Booked"];
+  var dashFilter = "All";
+  var reqList = document.getElementById("reqList");
+
+  function renderDash(focusIdx){
+    reqList.innerHTML = "";
+    var visible = 0;
+    requests.forEach(function(r, idx){
+      if(!(dashFilter === "All" || dashFilter === r.status)) return;
+      visible++;
+      var row = document.createElement("div");
+      row.className = "req";
+
+      var who = document.createElement("div");
+      who.className = "who";
+      var av = document.createElement("span");
+      av.className = "avatar"; av.textContent = r.initials; av.setAttribute("aria-hidden","true");
+      var txt = document.createElement("div");
+      var b = document.createElement("b"); b.textContent = "Customer " + r.name;
+      var meta = document.createElement("span"); meta.className = "meta"; meta.textContent = r.detail;
+      txt.appendChild(b); txt.appendChild(meta);
+      who.appendChild(av); who.appendChild(txt);
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "status-btn";
+      btn.setAttribute("data-status", r.status);
+      btn.setAttribute("aria-label", "Status for customer " + r.name + ": " + r.status + ". Activate to advance.");
+      var dot = document.createElement("span"); dot.className = "dot"; dot.setAttribute("aria-hidden","true");
+      btn.appendChild(dot);
+      btn.appendChild(document.createTextNode(r.status + (r.status === "Booked" ? " ✓" : " →")));
+      btn.addEventListener("click", function(){
+        var i = order.indexOf(requests[idx].status);
+        requests[idx].status = order[(i + 1) % order.length];
+        renderDash(idx);
+      });
+
+      row.appendChild(who);
+      row.appendChild(btn);
+      reqList.appendChild(row);
+      if(focusIdx === idx) btn.focus();
+    });
+    if(visible === 0){
+      var empty = document.createElement("div");
+      empty.className = "dash-empty";
+      empty.textContent = "No requests with this status right now. Switch the filter or move a request forward.";
+      reqList.appendChild(empty);
+    }
+    document.getElementById("statNew").textContent =
+      requests.filter(function(r){ return r.status === "New"; }).length;
+    document.getElementById("statContacted").textContent =
+      requests.filter(function(r){ return r.status === "Contacted"; }).length;
+    document.getElementById("statBooked").textContent =
+      requests.filter(function(r){ return r.status === "Booked"; }).length;
+  }
+  chipGroup("dashFilters", function(c){ dashFilter = c.getAttribute("data-filter"); renderDash(-1); });
+  renderDash(-1);
+
+  /* qualifying project brief builder */
+  var fields = ["fName","fBusiness","fNeed","fProblem","fTimeline","fNotes"];
+  function briefUpdate(){
+    var name = document.getElementById("fName").value.trim();
+    var biz = document.getElementById("fBusiness").value.trim();
+    var need = document.getElementById("fNeed").value;
+    var problem = document.getElementById("fProblem").value;
+    var timeline = document.getElementById("fTimeline").value;
+    var notes = document.getElementById("fNotes").value.trim();
+    var lines = [
+      "Hi Abenezer, I'd like to talk about a project.",
+      "",
+      "Name: " + (name || "—"),
+      "Business: " + (biz || "—"),
+      "I need: " + need,
+      "Biggest problem: " + problem,
+      "Timeline: " + timeline
+    ];
+    if(notes) lines.push("Details: " + notes);
+    document.getElementById("briefText").textContent = lines.join("\n");
+  }
+  fields.forEach(function(id){
+    document.getElementById(id).addEventListener("input", briefUpdate);
+    document.getElementById(id).addEventListener("change", briefUpdate);
+  });
+  briefUpdate();
+
+  document.getElementById("copyBrief").addEventListener("click", function(){
+    var text = document.getElementById("briefText").textContent;
+    var note = document.getElementById("copyNote");
+    function done(){
+      note.innerHTML = "<b>Copied.</b> Now paste it into a DM to Abenezer — “BUILD” to start.";
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ note.textContent = "Copy didn't work here — select the brief text above and copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
